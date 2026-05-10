@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Ekskul | Pramuka</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Pakai root warna yang sama agar seragam */
+        :root {
+            --bg-black: #050a10;
+            --dark-blue: #0a192f;
+            --light-blue: #00d2ff;
+            --white: #ffffff;
+            --text-gray: #ccd6f6;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-gray);
+            font-family: 'Poppins', sans-serif;
+            padding: 50px 8%;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: var(--light-blue);
+            text-decoration: none;
+        }
+
+        .detail-container {
+            background: rgba(10, 25, 47, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 210, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 { color: var(--white); font-size: 2.5rem; margin-bottom: 20px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .info-grid img { width: 100%; border-radius: 15px; border: 2px solid var(--light-blue); }
+        
+        @media (max-width: 768px) { .info-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Kembali ke Beranda</a>
+
+    <div class="detail-container">
+        <h1>Pramuka SRMA</h1>
+        <div class="info-grid">
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=500" alt="Kegiatan Pramuka">
+            <div>
+                <h3>Tentang Kami</h3>
+                <p>Ekstrakurikuler Pramuka di SRMA bukan sekadar berkemah. Kami fokus pada kepemimpinan, kemandirian, dan pengabdian masyarakat.</p>
+                
+                <h3 style="margin-top: 20px;">Jadwal Latihan</h3>
+                <p><i class="fas fa-calendar-alt"></i> Setiap Jumat Sore</p>
+                <p><i class="fas fa-clock"></i> 15.30 - 17.00 WIB</p>
+
+                <h3 style="margin-top: 20px;">Prestasi</h3>
+                <ul>
+                    <li>Juara 1 Lomba LT II Tingkat Kota</li>
+                    <li>Partisipasi Jambore Nasional</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

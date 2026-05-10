@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manhwa Archive | Master 10cm Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --sidebar-bg: #0f0f0f;
+            --crimson: #a10000;
+            --soft-red: rgba(161, 0, 0, 0.2);
+            --white: #e0e0e0;
+            /* Ukuran 10cm di layar standar */
+            --card-size: 380px; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at 20% 30%, #1a0505 0%, transparent 40%);
+            color: var(--white);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- DASHBOARD SIDEBAR --- */
+        .sidebar {
+            width: 250px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid #222;
+            padding: 30px 20px;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .sidebar h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--crimson);
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: 3px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            transition: 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: rgba(161, 0, 0, 0.1);
+            color: var(--white);
+            box-shadow: inset 0 0 10px rgba(161, 0, 0, 0.2);
+        }
+
+        /* --- MAIN CONTENT --- */
+        .main-content {
+            margin-left: 250px;
+            padding: 50px;
+            width: 100%;
+        }
+
+        .header-info { 
+            margin-bottom: 40px; 
+            border-left: 4px solid var(--crimson); 
+            padding-left: 20px; 
+        }
+
+        .header-info h1 { 
+            font-family: 'Cinzel', serif; 
+            font-size: 2.2rem; 
+        }
+
+        /* --- 10CM SQUARE GRID --- */
+        .square-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, var(--card-size));
+            gap: 30px;
+            justify-content: start;
+        }
+
+        .char-square {
+            width: var(--card-size);
+            height: var(--card-size);
+            background: #111;
+            border: 1px solid #222;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.4s ease;
+        }
+
+        .char-square:hover {
+            border-color: var(--crimson);
+            box-shadow: 0 0 30px rgba(161, 0, 0, 0.3);
+            transform: scale(1.02);
+        }
+
+        .char-square img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: 0.5s;
+        }
+
+        .char-square:hover img { 
+            opacity: 0.4; 
+            filter: blur(2px); 
+        }
+
+        /* --- INFO OVERLAY (POSISI DI BAWAH) --- */
+        .info-overlay {
+            position: absolute;
+            bottom: 0; 
+            left: 0; 
+            width: 100%;
+            /* Memberikan padding atas besar agar teks terdorong ke bawah */
+            padding: 100px 25px 25px 25px;
+            /* Gradient diperhalus agar transparan di area wajah (atas) */
+            background: linear-gradient(to top, rgba(0,0,0,1) 15%, rgba(0,0,0,0.6) 50%, transparent 100%);
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .manhwa-title { 
+            font-size: 0.7rem; 
+            color: var(--crimson); 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+        }
+
+        .char-name { 
+            font-family: 'Cinzel', serif; 
+            font-size: 1.5rem; 
+            margin-bottom: 10px; 
+            line-height: 1.2;
+        }
+
+        .stat-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            opacity: 0.9;
+        }
+
+        .stat-item { 
+            border-left: 2px solid var(--crimson); 
+            padding-left: 10px; 
+        }
+
+        .stat-label { 
+            font-size: 0.6rem; 
+            color: #888; 
+            text-transform: uppercase; 
+            display: block; 
+        }
+
+        .stat-value { 
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            color: var(--white); 
+        }
+
+        @media (max-width: 1200px) {
+            .sidebar { width: 80px; }
+            .sidebar span, .sidebar h2 { display: none; }
+            .main-content { margin-left: 80px; }
+            .square-grid { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>MY <s>wife</s></h2>
+        <nav>
+            <a href="portfolio.html" class="nav-link">
+                <i class="fas fa-id-badge"></i> <span>Portfolio</span>
+            </a>
+            <a href="collection.html" class="nav-link active">
+                <i class="fas fa-layer-group"></i> <span>Manhwa Vault</span>
+            </a>
+            <a href="about.html" class="nav-link">
+                <i class="fas fa-user-ninja"></i> <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-content">
+        <div class="header-info">
+            <h1>Character <span style="color: var(--crimson);">Archive</span></h1>
+            <p>Master Collection - Grid 10cm x 10cm</p>
+        </div>
+
+        <div class="square-grid">
+            
+            <div class="char-square">
+                <img src="https://i.pinimg.com/736x/26/7f/41/267f413824e66e77edf7df85b55ce74c.jpg" alt="Alice Von Ataraxia">
+                <div class="info-overlay">
+                    <span class="manhwa-title">Solo Max Level Newbie</span>
+                    <h2 class="char-name">Alice Von Ataraxia</h2>
+                    
+                    <div class="stat-group">
+                        <div class="stat-item" style="grid-column: span 2; margin-bottom: 5px; border-color: gold;">
+                            <span class="stat-label">Race / Species</span>
+                            <span class="stat-value" style="color: gold;">Vampire</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Base Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">True Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="char-square">
+               <img src="https://i.pinimg.com/736x/53/0d/37/530d3799024d43e9bec676a61355aedd.jpg" alt="Alice Von Ataraxia">
+                <div class="info-overlay">
+                    <span class="manhwa-title">Solo Max Level Newbie</span>
+                    <h2 class="char-name">Alice Von Ataraxia</h2>
+                    
+                    <div class="stat-group">
+                        <div class="stat-item" style="grid-column: span 2; margin-bottom: 5px; border-color: gold;">
+                            <span class="stat-label">Race / Species</span>
+                            <span class="stat-value" style="color: gold;">Vampire</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Base Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">True Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="char-square">
+                <img src="https://i.pinimg.com/736x/b3/6d/05/b36d051d74d79d45ff6c747755d0bce9.jpg" alt="Sung Jin-Woo">
+                <div class="info-overlay">
+                    <span class="manhwa-title">Perfect World</span>
+                    <h2 class="char-name">Huo ling'er</h2>
+                    
+                    <div class="stat-group">
+                        <div class="stat-item" style="grid-column: span 2; margin-bottom: 5px; border-color: gold;">
+                            <span class="stat-label">Race / Species</span>
+                            <span class="stat-value" style="color: gold;">Human</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Base Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">True Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="char-square">
+                <img src="https://i.pinimg.com/736x/a7/41/20/a741207e8d9828e97618f0a02b9d0c6a.jpg" alt="Sung Jin-Woo">
+                <div class="info-overlay">
+                    <span class="manhwa-title">Become The Patron of Villains</span>
+                    <h2 class="char-name">Yutia bladia</h2>
+                    
+                    <div class="stat-group">
+                        <div class="stat-item" style="grid-column: span 2; margin-bottom: 5px; border-color: gold;">
+                            <span class="stat-label">Race / Species</span>
+                            <span class="stat-value" style="color: gold;">Human</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Base Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">True Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="char-square">
+                <img src="https://i.pinimg.com/736x/a6/2b/d6/a62bd6fb6bdd00adfdffc4fad71f78bd.jpg" alt="Sung Jin-Woo">
+                <div class="info-overlay">
+                    <span class="manhwa-title"> Blink Master of the Magic Academy</span>
+                    <h2 class="char-name">Name</h2>
+                    
+                    <div class="stat-group">
+                        <div class="stat-item" style="grid-column: span 2; margin-bottom: 5px; border-color: gold;">
+                            <span class="stat-label">Race / Species</span>
+                            <span class="stat-value" style="color: gold;">Human</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Base Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">True Form</span>
+                            <span class="stat-value">No Form</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+</body>
+</html>
