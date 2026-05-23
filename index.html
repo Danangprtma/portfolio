@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Danang Pratama — Web Developer</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
@@ -22,12 +25,20 @@
             --gray: #8a8a8a;
             --gray-dim: #3a3a3d;
             --border: rgba(200, 169, 110, 0.15);
-            --border-subtle: rgba(255,255,255,0.06);
+            --border-subtle: rgba(255, 255, 255, 0.06);
         }
 
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: 'DM Sans', sans-serif;
@@ -50,21 +61,36 @@
 
         /* ─── NAVIGATION ─── */
         nav {
-            position: fixed; top: 0; width: 100%; z-index: 100;
-            display: flex; justify-content: space-between; align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             padding: 22px 7%;
             background: rgba(14, 14, 16, 0.85);
             backdrop-filter: blur(14px);
             border-bottom: 1px solid var(--border-subtle);
         }
+
         .logo {
             font-family: 'DM Serif Display', serif;
             font-size: 1.25rem;
             color: var(--white);
             letter-spacing: 0.02em;
         }
-        .logo span { color: var(--accent); }
-        .nav-links { display: flex; list-style: none; gap: 38px; }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 38px;
+        }
+
         .nav-links a {
             color: var(--gray);
             text-decoration: none;
@@ -74,10 +100,18 @@
             text-transform: uppercase;
             transition: color 0.3s;
         }
-        .nav-links a:hover { color: var(--accent); }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
 
         /* ─── SECTION BASE ─── */
-        section { padding: 120px 7%; position: relative; z-index: 1; }
+        section {
+            padding: 120px 7%;
+            position: relative;
+            z-index: 1;
+        }
+
         .section-label {
             font-size: 0.7rem;
             font-weight: 600;
@@ -86,6 +120,7 @@
             color: var(--accent);
             margin-bottom: 12px;
         }
+
         .section-title {
             font-family: 'DM Serif Display', serif;
             font-size: 2.8rem;
@@ -94,8 +129,10 @@
             color: var(--white);
             margin-bottom: 50px;
         }
+
         .divider {
-            width: 50px; height: 1px;
+            width: 50px;
+            height: 1px;
             background: var(--accent);
             margin: 20px 0 50px;
         }
@@ -107,6 +144,7 @@
             align-items: center;
             padding-top: 120px;
         }
+
         .hero-inner {
             display: grid;
             grid-template-columns: 1fr auto;
@@ -114,6 +152,7 @@
             gap: 60px;
             width: 100%;
         }
+
         .hero-eyebrow {
             font-size: 0.75rem;
             letter-spacing: 0.25em;
@@ -124,12 +163,15 @@
             align-items: center;
             gap: 14px;
         }
+
         .hero-eyebrow::before {
             content: '';
             display: inline-block;
-            width: 30px; height: 1px;
+            width: 30px;
+            height: 1px;
             background: var(--accent);
         }
+
         .hero-title {
             font-family: 'DM Serif Display', serif;
             font-size: clamp(3rem, 6vw, 5.5rem);
@@ -137,7 +179,12 @@
             color: var(--white);
             margin-bottom: 24px;
         }
-        .hero-title em { font-style: italic; color: var(--accent); }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
         .hero-sub {
             font-size: 1.05rem;
             color: var(--gray);
@@ -145,11 +192,13 @@
             line-height: 1.75;
             margin-bottom: 40px;
         }
+
         .hero-cta {
             display: flex;
             gap: 16px;
             flex-wrap: wrap;
         }
+
         .btn-primary {
             display: inline-flex;
             align-items: center;
@@ -164,7 +213,11 @@
             border-radius: 4px;
             transition: opacity 0.3s;
         }
-        .btn-primary:hover { opacity: 0.85; }
+
+        .btn-primary:hover {
+            opacity: 0.85;
+        }
+
         .btn-ghost {
             display: inline-flex;
             align-items: center;
@@ -179,13 +232,18 @@
             border-radius: 4px;
             transition: border-color 0.3s, color 0.3s;
         }
-        .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+        .btn-ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
 
         /* Profile photo frame */
         .hero-photo-wrap {
             position: relative;
             flex-shrink: 0;
         }
+
         .hero-photo-wrap::before {
             content: '';
             position: absolute;
@@ -193,6 +251,7 @@
             border: 1px solid var(--border);
             border-radius: 15px;
         }
+
         .hero-photo {
             width: 260px;
             height: 300px;
@@ -202,6 +261,7 @@
             background: var(--bg-3);
             border: 1px solid var(--gray-dim);
         }
+
         .photo-placeholder {
             width: 300px;
             height: 360px;
@@ -216,7 +276,11 @@
             color: var(--gray);
             font-size: 0.8rem;
         }
-        .photo-placeholder i { font-size: 2.5rem; color: var(--gray-dim); }
+
+        .photo-placeholder i {
+            font-size: 2.5rem;
+            color: var(--gray-dim);
+        }
 
         /* Stats bar */
         .hero-stats {
@@ -226,11 +290,13 @@
             padding-top: 40px;
             border-top: 1px solid var(--border-subtle);
         }
+
         .stat-item .num {
             font-family: 'DM Serif Display', serif;
             font-size: 2rem;
             color: var(--accent);
         }
+
         .stat-item .lbl {
             font-size: 0.75rem;
             color: var(--gray);
@@ -239,21 +305,35 @@
         }
 
         /* ─── ABOUT ─── */
-        #about { background: var(--bg-2); }
+        #about {
+            background: var(--bg-2);
+        }
+
         .about-grid {
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 70px;
             align-items: start;
         }
+
         .about-text p {
             color: var(--gray);
             margin-bottom: 16px;
             font-size: 1rem;
             line-height: 1.8;
         }
-        .about-text p strong { color: var(--white); font-weight: 500; }
-        .about-info-list { display: flex; flex-direction: column; gap: 0; }
+
+        .about-text p strong {
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .about-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
         .info-row {
             display: flex;
             justify-content: space-between;
@@ -262,69 +342,138 @@
             border-bottom: 1px solid var(--border-subtle);
             font-size: 0.9rem;
         }
-        .info-row .key { color: var(--gray); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; }
-        .info-row .val { color: var(--white); font-weight: 500; }
+
+        .info-row .key {
+            color: var(--gray);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .info-row .val {
+            color: var(--white);
+            font-weight: 500;
+        }
 
         /* Education timeline */
-        .edu-timeline { margin-top: 40px; }
+        .edu-timeline {
+            margin-top: 40px;
+        }
+
         .edu-item {
             display: flex;
             gap: 20px;
             padding-bottom: 28px;
             position: relative;
         }
+
         .edu-item::before {
             content: '';
             position: absolute;
-            left: 6px; top: 28px;
-            width: 1px; bottom: 0;
+            left: 6px;
+            top: 28px;
+            width: 1px;
+            bottom: 0;
             background: var(--border-subtle);
         }
-        .edu-item:last-child::before { display: none; }
+
+        .edu-item:last-child::before {
+            display: none;
+        }
+
         .edu-dot {
-            width: 13px; height: 13px;
+            width: 13px;
+            height: 13px;
             border-radius: 50%;
             background: var(--bg);
             border: 2px solid var(--gray-dim);
             flex-shrink: 0;
             margin-top: 5px;
         }
-        .edu-item.current .edu-dot { border-color: var(--accent); background: var(--accent); }
-        .edu-name { font-weight: 500; font-size: 0.95rem; color: var(--white); }
-        .edu-year { font-size: 0.78rem; color: var(--accent); margin-top: 2px; }
+
+        .edu-item.current .edu-dot {
+            border-color: var(--accent);
+            background: var(--accent);
+        }
+
+        .edu-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--white);
+        }
+
+        .edu-year {
+            font-size: 0.78rem;
+            color: var(--accent);
+            margin-top: 2px;
+        }
 
         /* ─── SKILLS ─── */
-        #skills { background: var(--bg); }
+        #skills {
+            background: var(--bg);
+        }
+
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 2px;
         }
+
         .skill-block {
             background: var(--bg-card);
             padding: 32px 28px;
             border: 1px solid var(--border-subtle);
             transition: background 0.3s, border-color 0.3s;
         }
+
         .skill-block:hover {
             background: var(--accent-dim2);
             border-color: var(--border);
         }
-        .skill-icon { font-size: 1.8rem; color: var(--accent); margin-bottom: 14px; }
-        .skill-name { font-size: 0.9rem; font-weight: 600; color: var(--white); margin-bottom: 6px; }
-        .skill-desc { font-size: 0.78rem; color: var(--gray); }
+
+        .skill-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .skill-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+
+        .skill-desc {
+            font-size: 0.78rem;
+            color: var(--gray);
+        }
 
         /* Progress bar */
-        .skill-bar { margin-top: 14px; height: 2px; background: var(--border-subtle); border-radius: 2px; }
-        .skill-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+        .skill-bar {
+            margin-top: 14px;
+            height: 2px;
+            background: var(--border-subtle);
+            border-radius: 2px;
+        }
+
+        .skill-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 2px;
+        }
 
         /* ─── PROJECTS ─── */
-        #projects { background: var(--bg-2); }
+        #projects {
+            background: var(--bg-2);
+        }
+
         .project-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 24px;
         }
+
         .project-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -334,7 +483,12 @@
             display: flex;
             flex-direction: column;
         }
-        .project-card:hover { border-color: var(--border); transform: translateY(-4px); }
+
+        .project-card:hover {
+            border-color: var(--border);
+            transform: translateY(-4px);
+        }
+
         .project-num {
             font-family: 'DM Serif Display', serif;
             font-size: 0.8rem;
@@ -343,17 +497,45 @@
             margin-bottom: 20px;
             letter-spacing: 0.1em;
         }
+
         .project-icon-wrap {
-            width: 48px; height: 48px;
+            width: 48px;
+            height: 48px;
             background: var(--accent-dim);
             border-radius: 6px;
-            display: flex; align-items: center; justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 20px;
         }
-        .project-icon-wrap i { font-size: 1.3rem; color: var(--accent); }
-        .project-title { font-family: 'DM Serif Display', serif; font-size: 1.35rem; color: var(--white); margin-bottom: 10px; }
-        .project-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.75; flex-grow: 1; margin-bottom: 28px; }
-        .project-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+
+        .project-icon-wrap i {
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        .project-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        .project-desc {
+            font-size: 0.88rem;
+            color: var(--gray);
+            line-height: 1.75;
+            flex-grow: 1;
+            margin-bottom: 28px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
         .tag {
             font-size: 0.7rem;
             font-weight: 600;
@@ -363,8 +545,9 @@
             border-radius: 3px;
             background: var(--accent-dim);
             color: var(--accent);
-            border: 1px solid rgba(200,169,110,0.2);
+            border: 1px solid rgba(200, 169, 110, 0.2);
         }
+
         .project-link {
             display: inline-flex;
             align-items: center;
@@ -377,20 +560,46 @@
             text-transform: uppercase;
             transition: gap 0.2s;
         }
-        .project-link:hover { gap: 14px; }
+
+        .project-link:hover {
+            gap: 14px;
+        }
 
         /* ─── CONTACT ─── */
-        #contact { background: var(--bg); text-align: center; }
-        .contact-inner { max-width: 600px; margin: 0 auto; }
+        #contact {
+            background: var(--bg);
+            text-align: center;
+        }
+
+        .contact-inner {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
         .contact-title {
             font-family: 'DM Serif Display', serif;
             font-size: 3.5rem;
             line-height: 1.1;
             margin-bottom: 20px;
         }
-        .contact-title em { font-style: italic; color: var(--accent); }
-        .contact-sub { color: var(--gray); font-size: 1rem; margin-bottom: 48px; }
-        .contact-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+        .contact-title em {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .contact-sub {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 48px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
 
         /* ─── FOOTER ─── */
         footer {
@@ -405,13 +614,28 @@
             position: relative;
             z-index: 1;
         }
-        footer .fl { font-family: 'DM Serif Display', serif; color: var(--white); }
-        footer span { color: var(--accent); }
+
+        footer .fl {
+            font-family: 'DM Serif Display', serif;
+            color: var(--white);
+        }
+
+        footer span {
+            color: var(--accent);
+        }
 
         /* ─── SCROLLBAR ─── */
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--gray-dim); }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gray-dim);
+        }
 
         /* ─── HAMBURGER ─── */
         .hamburger {
@@ -424,6 +648,7 @@
             border: none;
             z-index: 200;
         }
+
         .hamburger span {
             display: block;
             width: 24px;
@@ -432,15 +657,24 @@
             border-radius: 2px;
             transition: transform 0.35s, opacity 0.25s;
         }
-        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-        .hamburger.open span:nth-child(2) { opacity: 0; }
-        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
 
         .mobile-nav {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(10,10,12,0.97);
+            background: rgba(10, 10, 12, 0.97);
             backdrop-filter: blur(10px);
             z-index: 150;
             flex-direction: column;
@@ -448,7 +682,11 @@
             justify-content: center;
             gap: 36px;
         }
-        .mobile-nav.open { display: flex; }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
         .mobile-nav a {
             color: var(--white);
             text-decoration: none;
@@ -457,47 +695,234 @@
             letter-spacing: 0.03em;
             transition: color 0.2s;
         }
-        .mobile-nav a:hover { color: var(--accent); }
+
+        .mobile-nav a:hover {
+            color: var(--accent);
+        }
 
         /* ─── RESPONSIVE ─── */
         @media (max-width: 900px) {
-            .hero-inner { grid-template-columns: 1fr; }
-            .hero-photo-wrap { display: none; }
-            .about-grid { grid-template-columns: 1fr; gap: 40px; }
-            .section-title { font-size: 2.2rem; }
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-photo-wrap {
+                display: none;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
         }
+
         @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            .project-grid { grid-template-columns: 1fr; }
-            .skills-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
         }
+
         @media (max-width: 600px) {
-            nav { padding: 18px 5%; }
-            section { padding: 80px 5%; }
-            #hero { padding-top: 100px; }
-            .hero-title { font-size: 2.6rem; }
-            .hero-sub { font-size: 0.95rem; }
-            .hero-stats { flex-wrap: wrap; gap: 20px; }
-            .hero-cta { flex-direction: column; align-items: flex-start; }
-            .section-title { font-size: 1.9rem; }
-            .project-card { padding: 24px; }
-            .contact-title { font-size: 2.5rem; }
-            footer { flex-direction: column; gap: 12px; text-align: center; }
+            nav {
+                padding: 18px 5%;
+            }
+
+            section {
+                padding: 80px 5%;
+            }
+
+            #hero {
+                padding-top: 100px;
+            }
+
+            .hero-title {
+                font-size: 2.6rem;
+            }
+
+            .hero-sub {
+                font-size: 0.95rem;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .section-title {
+                font-size: 1.9rem;
+            }
+
+            .project-card {
+                padding: 24px;
+            }
+
+            .contact-title {
+                font-size: 2.5rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
         }
+
         @media (max-width: 380px) {
-            .hero-title { font-size: 2rem; }
-            .hero-stats .num { font-size: 1.6rem; }
-            .btn-primary, .btn-ghost { padding: 11px 18px; font-size: 0.8rem; }
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-stats .num {
+                font-size: 1.6rem;
+            }
+
+            .btn-primary,
+            .btn-ghost {
+                padding: 11px 18px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* ─── EXPERIENCE TIMELINE ─── */
+        #experience {
+            padding: 120px 7%;
+        }
+
+        .experience-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--border-subtle);
+            z-index: 0;
+        }
+
+        .exp-item {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .exp-date {
+            width: 100px;
+            flex-shrink: 0;
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.4rem;
+            color: var(--accent);
+            font-weight: 400;
+            padding-top: 8px;
+        }
+
+        .exp-content {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 28px;
+            transition: all 0.3s;
+        }
+
+        .exp-item:hover .exp-content {
+            border-color: var(--border);
+            transform: translateY(-6px);
+        }
+
+        .exp-image img {
+            width: 200px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--gray-dim);
+        }
+
+        .exp-text h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+            color: var(--white);
+        }
+
+        .exp-org {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .exp-desc {
+            color: var(--gray);
+            line-height: 1.75;
+            margin-bottom: 16px;
+        }
+
+        .exp-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .exp-content {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-image img {
+                height: 220px;
+            }
+
+            .exp-item {
+                gap: 20px;
+            }
+
+            .exp-date {
+                width: 80px;
+                font-size: 1.2rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- MOBILE NAV OVERLAY -->
     <div class="mobile-nav" id="mobileNav">
         <a href="#hero" class="mob-link">Home</a>
         <a href="#about" class="mob-link">About</a>
+        <a href="#experience" class="mob-link">pengalaman</a>
         <a href="#skills" class="mob-link">Skills</a>
         <a href="#projects" class="mob-link">Projects</a>
         <a href="#contact" class="mob-link">Contact</a>
@@ -509,6 +934,7 @@
         <ul class="nav-links">
             <li><a href="#hero">Home</a></li>
             <li><a href="#about">About</a></li>
+            <li><a href="#experience">experienced</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -527,12 +953,13 @@
                     Danang<br><em>Pratama.</em>
                 </h1>
                 <p class="hero-sub">
-                    Siswa kelas X SMA yang antusias membangun pengalaman digital yang bermakna. 
-                    Fokus pada pengembangan web dengan HTML, CSS, dan JavaScript — 
+                    Siswa kelas X SMA yang antusias membangun pengalaman digital yang bermakna.
+                    Fokus pada pengembangan web dengan HTML, CSS, dan JavaScript —
                     berkomitmen untuk terus belajar dan berkembang.
                 </p>
                 <div class="hero-cta">
-                    <a href="#projects" class="btn-primary">Lihat Proyek <i class="fas fa-arrow-right" style="font-size:0.8rem;"></i></a>
+                    <a href="#projects" class="btn-primary">Lihat Proyek <i class="fas fa-arrow-right"
+                            style="font-size:0.8rem;"></i></a>
                     <a href="#contact" class="btn-ghost">Hubungi Saya</a>
                 </div>
                 <div class="hero-stats">
@@ -552,12 +979,12 @@
             </div>
             <div class="hero-photo-wrap" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
                 <!-- Ganti src dengan path foto kamu -->
-               <img src="./asset/images/o.jpg" class="hero-photo">
-                    <i class="fas fa-user"></i>
-                    <span>Foto Profil</span>
-                    <span style="font-size:0.7rem; opacity:0.6;">Hay, saya Danang!</span>
-                </div>
+                <img src="./asset/images/o.jpg" class="hero-photo">
+                <i class="fas fa-user"></i>
+                <span>Foto Profil</span>
+                <span style="font-size:0.7rem; opacity:0.6;">Hay, saya Danang!</span>
             </div>
+        </div>
         </div>
     </section>
 
@@ -569,17 +996,17 @@
         <div class="about-grid">
             <div data-aos="fade-up" data-aos-delay="100">
                 <p>
-                    Saya adalah <strong>Danang Pratama</strong>, seorang pelajar SMA yang memiliki ketertarikan 
-                    mendalam di bidang pengembangan web. Di luar jam sekolah, saya mendedikasikan waktu 
+                    Saya adalah <strong>Danang Pratama</strong>, seorang pelajar SMA yang memiliki ketertarikan
+                    mendalam di bidang pengembangan web. Di luar jam sekolah, saya mendedikasikan waktu
                     untuk membangun proyek nyata menggunakan <strong>VS Code</strong> dan <strong>GitHub</strong>.
                 </p>
                 <p>
-                    Saya percaya bahwa usia bukanlah penghalang untuk berkarya. Setiap proyek yang saya 
+                    Saya percaya bahwa usia bukanlah penghalang untuk berkarya. Setiap proyek yang saya
                     bangun adalah langkah nyata menuju karier profesional di dunia teknologi.
                 </p>
                 <p>
-                    Saat ini saya aktif mengembangkan kemampuan dalam membangun antarmuka web yang 
-                    responsif, fungsional, dan estetis — dengan fokus pada <strong>user experience</strong> 
+                    Saat ini saya aktif mengembangkan kemampuan dalam membangun antarmuka web yang
+                    responsif, fungsional, dan estetis — dengan fokus pada <strong>user experience</strong>
                     yang baik.
                 </p>
 
@@ -652,17 +1079,69 @@
     </section>
 
     <!-- HOBI -->
-     <section id="HOBI">
-       <p class="section-label" data-aos="fade-up">HOBI/KEBIASAAN</p>
-       <h3>hal yang biasa aku lakukan</h3>
-       <P>Membaca, mungkin!</P>
-       <p>Olahraga kalo mau</p>
-       <p>Latian calisthenics</p>
-       <p><s>Tidur</s></p>
-       <p><s>Makan</s></p>
-       <h4>Lihat lagi nanti kalo ada yang saya suka. -_+</h4>
-     </section>
+    <section id="HOBI">
+        <p class="section-label" data-aos="fade-up">HOBI/KEBIASAAN</p>
+        <h3>hal yang biasa aku lakukan</h3>
+        <P>Membaca, mungkin!</P>
+        <p>Olahraga </p>
+        <p>Latihan calisthenic dasar</p>
+        <p><s>Tidur</s></p>
+        <p><s>Makan</s></p>
+        <h4>Lihat lagi nanti kalo ada yang saya suka. -_+</h4>
+    </section>
 
+    <!-- PENGALAMAN -->
+    <section id="experience" style="background: var(--bg-2);">
+        <p class="section-label" data-aos="fade-up">Pengalaman & Prestasi</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="50">Perjalanan Saya</h2>
+
+        <div class="experience-timeline">
+
+            <!-- Item 1 -->
+            <div class="exp-item" data-aos="fade-up" data-aos-delay="100">
+                <div class="exp-date">2025</div>
+                <div class="exp-content">
+                    <div class="exp-image">
+                        <img src="./asset/images/n.jpg" alt="Prestasi 1">
+                    </div>
+                    <div class="exp-text">
+                        <h3>.</h3>
+                        <p class="exp-org">.</p>
+                        <p class="exp-desc">
+                            .
+                        <div class="exp-tags">
+                            <span class="tag">.</span>
+                            <span class="tag">.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="exp-item" data-aos="fade-up" data-aos-delay="200">
+                <div class="exp-date">2025</div>
+                <div class="exp-content">
+                    <div class="exp-image">
+                        <img src="./asset/images/pengalaman1.jpg" alt="Pengalaman">
+                    </div>
+                    <div class="exp-text">
+                        <h3>.</h3>
+                        <p class="exp-org">CV. .</p>
+                        <p class="exp-desc">
+                            .
+                        </p>
+                        <div class="exp-tags">
+                            <span class="tag">.</span>
+                            <span class="tag">.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tambahkan item lain di sini -->
+
+        </div>
+    </section>
 
     <!-- SKILLS -->
     <section id="skills">
@@ -674,37 +1153,49 @@
                 <div class="skill-icon"><i class="fab fa-html5"></i></div>
                 <div class="skill-name">HTML5</div>
                 <div class="skill-desc">Struktur semantik, markup aksesibel, dan standar web modern.</div>
-                <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 85%;"></div>
+                </div>
             </div>
             <div class="skill-block" data-aos="fade-up" data-aos-delay="80">
                 <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
                 <div class="skill-name">CSS3</div>
                 <div class="skill-desc">Flexbox, Grid, animasi, dan desain responsif lintas perangkat.</div>
-                <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 80%;"></div>
+                </div>
             </div>
             <div class="skill-block" data-aos="fade-up" data-aos-delay="160">
                 <div class="skill-icon"><i class="fab fa-js-square"></i></div>
                 <div class="skill-name">JavaScript</div>
                 <div class="skill-desc">Interaksi DOM, event handling, dan logika aplikasi dasar.</div>
-                <div class="skill-bar"><div class="skill-fill" style="width: 60%;"></div></div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 60%;"></div>
+                </div>
             </div>
             <div class="skill-block" data-aos="fade-up" data-aos-delay="240">
                 <div class="skill-icon"><i class="fab fa-github"></i></div>
                 <div class="skill-name">GitHub</div>
                 <div class="skill-desc">Version control, manajemen repositori, dan kolaborasi kode.</div>
-                <div class="skill-bar"><div class="skill-fill" style="width: 70%;"></div></div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 70%;"></div>
+                </div>
             </div>
             <div class="skill-block" data-aos="fade-up" data-aos-delay="320">
                 <div class="skill-icon"><i class="fas fa-laptop-code"></i></div>
                 <div class="skill-name">VS Code</div>
                 <div class="skill-desc">Produktif dengan ekstensi, snippet, dan alur kerja pengembangan efisien.</div>
-                <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 90%;"></div>
+                </div>
             </div>
             <div class="skill-block" data-aos="fade-up" data-aos-delay="400">
                 <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
                 <div class="skill-name">Responsive Design</div>
                 <div class="skill-desc">Membangun tampilan yang optimal di semua ukuran layar dan perangkat.</div>
-                <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="width: 75%;"></div>
+                </div>
             </div>
         </div>
     </section>
@@ -721,8 +1212,8 @@
                 <div class="project-icon-wrap"><i class="fas fa-users"></i></div>
                 <h3 class="project-title">Ekskul Portal</h3>
                 <p class="project-desc">
-                    Portal informasi kegiatan ekstrakurikuler sekolah dengan sistem navigasi 
-                    yang intuitif dan tampilan responsif. Dirancang agar siswa dapat mengakses 
+                    Portal informasi kegiatan ekstrakurikuler sekolah dengan sistem navigasi
+                    yang intuitif dan tampilan responsif. Dirancang agar siswa dapat mengakses
                     informasi kegiatan dengan mudah dari perangkat apa pun.
                 </p>
                 <div class="project-tags">
@@ -738,8 +1229,8 @@
                 <div class="project-icon-wrap"><i class="fas fa-book-open"></i></div>
                 <h3 class="project-title">Arsip Koleksi</h3>
                 <p class="project-desc">
-                    Sistem arsip digital berbasis web dengan tata letak grid yang terstruktur. 
-                    Mendukung berbagai kategori dan dirancang dengan pendekatan dashboard 
+                    Sistem arsip digital berbasis web dengan tata letak grid yang terstruktur.
+                    Mendukung berbagai kategori dan dirancang dengan pendekatan dashboard
                     yang bersih dan mudah digunakan.
                 </p>
                 <div class="project-tags">
@@ -747,7 +1238,7 @@
                     <span class="tag">CSS Grid</span>
                     <span class="tag">Dashboard</span>
                 </div>
-                <a href="" class="project-link">Lihat Proyek <i class="fas fa-arrow-right"></i></a>
+                <a href="." class="project-link">Lihat Proyek <i class="fas fa-arrow-right"></i></a>
             </div>
 
             <div class="project-card" data-aos="fade-up" data-aos-delay="240">
@@ -755,8 +1246,8 @@
                 <div class="project-icon-wrap"><i class="fas fa-tools"></i></div>
                 <h3 class="project-title">Service Shop</h3>
                 <p class="project-desc">
-                    Platform layanan berbasis web yang menampilkan penawaran jasa secara 
-                    profesional. Dioptimalkan untuk kemudahan akses pengguna dalam menemukan 
+                    Platform layanan berbasis web yang menampilkan penawaran jasa secara
+                    profesional. Dioptimalkan untuk kemudahan akses pengguna dalam menemukan
                     dan menghubungi penyedia jasa.
                 </p>
                 <div class="project-tags">
@@ -776,7 +1267,7 @@
             <p class="section-label" style="text-align:center; margin-bottom: 16px;">Ayo Berkolaborasi</p>
             <h2 class="contact-title">Mari <em>Terhubung</em>.</h2>
             <p class="contact-sub">
-                Tertarik untuk berkolaborasi, memberikan masukan, atau sekadar menyapa? 
+                Tertarik untuk berkolaborasi, memberikan masukan, atau sekadar menyapa?
                 Saya selalu terbuka untuk peluang baru dan percakapan yang bermakna.
             </p>
             <div class="contact-links">
@@ -841,4 +1332,5 @@
     </script>
     </section>
 </body>
+
 </html>
